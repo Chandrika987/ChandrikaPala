@@ -1,0 +1,1597 @@
+﻿
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Chandrika Pala - Computer Science student building full-stack and AI projects.">
+<title>Chandrika Pala | Portfolio</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;500&family=Permanent+Marker&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --mat: #1f4a3d;
+  --mat-line: rgba(255,255,255,.07);
+  --paper: #f3f0e8;
+  --paper-2: #e9e5da;
+  --ink: #22201d;
+  --ink-soft: #5b564e;
+  --maroon: #7a2230;
+  --chalk: #f2c94c;
+  --pink: #f4b8c4;
+  --rule: rgba(34,32,29,.22);
+  --shadow: rgba(0,0,0,.35);
+  --display: "Permanent Marker", cursive;
+  --hand: "Caveat", cursive;
+  --body: "DM Sans", sans-serif;
+  --mono: "JetBrains Mono", monospace;
+  /* Keep total at least as long as hold + zoom. */
+  --intro-hold: 1s;
+  --intro-zoom: 2.4s;
+  --intro-total: 3.4s;
+  --intro-easing: cubic-bezier(.65, 0, .35, 1);
+}
+
+* { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+}
+
+body {
+  margin: 0;
+  background-color: var(--mat);
+  background-image:
+    linear-gradient(var(--mat-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--mat-line) 1px, transparent 1px);
+  background-size: 44px 44px;
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 16px;
+  line-height: 1.6;
+  padding: 28px 16px 56px;
+  overflow-x: hidden;
+}
+
+a { color: inherit; }
+
+:focus-visible {
+  outline: 3px solid var(--maroon);
+  outline-offset: 3px;
+}
+
+/* ==================================
+   CINEMATIC TEXT MASK INTRO
+================================== */
+
+.intro-mask {
+  position: fixed;
+  inset: 0;
+  z-index: 10001;
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  animation: introExit var(--intro-total) var(--intro-easing) both;
+  pointer-events: none;
+}
+
+.mask-title {
+  font-family: var(--display);
+  font-size: clamp(3rem, 12vw, 10rem);
+  line-height: .95;
+  letter-spacing: .025em;
+  white-space: nowrap;
+  margin: 0;
+
+  background-image: url("images/chandrika.png");
+  background-color: var(--paper);
+  background-size: cover;
+  background-position: center 35%;
+
+  color: transparent;
+  -webkit-background-clip: text;
+  background-clip: text;
+
+  opacity: 1;
+  transform: scale(1);
+  transform-origin: center;
+  will-change: transform;
+  animation: nameZoom var(--intro-zoom) var(--intro-easing) var(--intro-hold) both;
+}
+
+@keyframes nameZoom {
+  from { transform: scale(1); }
+  to { transform: scale(16); }
+}
+
+@keyframes introExit {
+  0%, 68% { opacity: 1; visibility: visible; }
+  86% { opacity: .78; }
+  100% { opacity: 0; visibility: hidden; }
+}
+
+/* SCROLL PROGRESS BAR */
+
+.scroll-progress {
+  position: fixed;
+  z-index: 10000;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 4px;
+  background: var(--chalk);
+}
+
+/* MAIN LAYOUT */
+
+.mat {
+  position: relative;
+  max-width: 1060px;
+  margin: 0 auto;
+  isolation: isolate;
+  pointer-events: none;
+  animation: portfolioReveal var(--intro-total) var(--intro-easing) both;
+}
+
+/* SMALL, HAND-DRAWN MARKS USED THROUGHOUT THE SCRAPBOOK */
+.doodle-library {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.doodle {
+  display: block;
+  flex: 0 0 auto;
+  overflow: visible;
+  color: var(--maroon);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+.doodle-accent { stroke: var(--mat); }
+.doodle-chalk { stroke: var(--maroon); stroke-width: 1.5; }
+
+.doodle--wander {
+  animation: doodleWander var(--doodle-time, 8s) ease-in-out var(--doodle-delay, -2s) infinite;
+}
+
+@keyframes doodleWander {
+  0%, 100% { transform: translate(0, 0) rotate(-2deg); }
+  28% { transform: translate(var(--doodle-x, 6px), var(--doodle-y, -8px)) rotate(4deg); }
+  61% { transform: translate(var(--doodle-return-x, -4px), var(--doodle-return-y, 6px)) rotate(-5deg) scale(.96); }
+  83% { transform: translate(var(--doodle-drift-x, 3px), var(--doodle-drift-y, -3px)) rotate(2deg); }
+}
+
+.section-doodle {
+  width: 32px;
+  height: 32px;
+  color: var(--maroon);
+}
+
+.sec > header p {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+@keyframes portfolioReveal {
+  0%, 67% {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(14px);
+  }
+  68% {
+    opacity: 0;
+    visibility: visible;
+    transform: translateY(14px);
+  }
+  100% {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+}
+
+.scribble {
+  position: absolute;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.scribble.a {
+  top: -22px;
+  right: -34px;
+  width: 190px;
+}
+
+.scribble.b {
+  top: 520px;
+  left: -50px;
+  width: 120px;
+}
+
+.sheet {
+  position: relative;
+  background: var(--paper);
+  padding: clamp(20px, 4vw, 44px);
+  box-shadow: 0 2px 0 var(--paper-2), 0 18px 40px var(--shadow);
+  border-radius: 3px;
+}
+
+.sheet::before {
+  content: "";
+  position: absolute;
+  inset: 6px -8px -8px 8px;
+  z-index: -1;
+  background: var(--paper-2);
+  border-radius: 3px;
+  box-shadow: 0 10px 24px var(--shadow);
+}
+
+/* NAVIGATION */
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: clamp(20px, 3vw, 34px);
+}
+
+.nav a {
+  text-decoration: none;
+  color: var(--ink-soft);
+  padding: 2px 0;
+}
+
+.nav a:hover,
+.nav a[aria-current="location"] {
+  color: var(--maroon);
+  box-shadow: 0 2px 0 var(--maroon);
+}
+
+/* HERO */
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: clamp(22px, 4vw, 44px);
+  align-items: start;
+}
+
+.title {
+  font-family: var(--display);
+  font-weight: 400;
+  line-height: .98;
+  margin: 0;
+  text-wrap: balance;
+}
+
+.title small {
+  display: block;
+  font-family: var(--hand);
+  font-weight: 700;
+  font-size: clamp(26px, 4vw, 38px);
+  color: var(--maroon);
+  transform: rotate(-3deg);
+  margin-bottom: 2px;
+}
+
+.title span {
+  display: block;
+  font-size: clamp(44px, 8.4vw, 92px);
+}
+
+.title span.sub {
+  font-size: clamp(20px, 3.4vw, 32px);
+  margin-top: 10px;
+  color: var(--ink-soft);
+}
+
+.intro {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: 14px;
+  padding-bottom: 18px;
+  border-bottom: 3px double var(--rule);
+}
+
+.tagline {
+  font-size: clamp(17px, 2vw, 20px);
+  max-width: 62ch;
+  margin: 0;
+}
+
+.meta {
+  font-family: var(--hand);
+  font-size: 24px;
+  color: var(--ink-soft);
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  align-items: center;
+}
+
+.meta .star { color: var(--maroon); }
+.meta .hero-doodle { width: 30px; height: 30px; }
+
+.chart {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  width: 100%;
+  max-width: 420px;
+  margin: 0 auto;
+  border: 3px solid var(--ink);
+  overflow: hidden;
+  background: #d9d5c8;
+}
+
+.chart .portrait {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 43%;
+}
+
+.placard {
+  position: absolute;
+  left: 50%;
+  bottom: 7%;
+  transform: translateX(-50%) rotate(-1.5deg);
+  width: 74%;
+  background: #2b2f33;
+  color: #f3f0e8;
+  text-align: center;
+  padding: 12px 8px 10px;
+  border: 3px solid #14161a;
+}
+
+.placard small {
+  display: block;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.placard b {
+  display: block;
+  font-family: var(--display);
+  font-size: clamp(26px, 5vw, 40px);
+  line-height: 1.05;
+  font-weight: 400;
+}
+
+/* HEADINGS AND LISTS */
+
+.col h2, .sec h2 {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(24px, 3.4vw, 32px);
+  margin: 0 0 10px;
+  line-height: 1.1;
+  display: inline-block;
+  position: relative;
+}
+
+.col h2::after, .sec h2::after {
+  content: "";
+  position: absolute;
+  left: -2px;
+  right: -8px;
+  bottom: -6px;
+  height: 7px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 7' preserveAspectRatio='none'%3E%3Cpath d='M0 4 Q 12 0 25 4 T 50 3 T 75 4 T 100 2' fill='none' stroke='%237a2230' stroke-width='2.2'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+}
+
+.hand-list {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 7px;
+}
+
+.hand-list li {
+  position: relative;
+  padding-left: 22px;
+}
+
+.hand-list li::before {
+  content: "";
+  position: absolute;
+  left: 3px;
+  top: .62em;
+  width: 9px;
+  height: 9px;
+  background: var(--ink);
+  border-radius: 50%;
+}
+
+.col + .col { margin-top: 28px; }
+
+/* BOXES */
+
+.boxes {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border: 2px solid var(--ink);
+}
+
+.boxes > div { padding: 14px 18px 16px; }
+.boxes > div + div { border-left: 2px solid var(--ink); }
+
+.boxes h3 {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 22px;
+  margin: 0 0 6px;
+}
+
+.boxes ul {
+  margin: 0;
+  padding-left: 18px;
+  font-family: var(--hand);
+  font-size: 23px;
+  line-height: 1.25;
+}
+
+.heroBottom { position: relative; grid-column: 1 / -1; }
+
+.sticky {
+  position: absolute;
+  right: 20px;
+  bottom: -20px;
+  width: min(210px, 52%);
+  background: var(--pink);
+  padding: 16px 14px;
+  transform: rotate(3deg);
+  box-shadow: 0 8px 16px rgba(0,0,0,.28);
+  text-align: center;
+  z-index: 3;
+}
+
+.sticky::before {
+  content: "";
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  width: 70px;
+  height: 22px;
+  background: var(--chalk);
+  transform: translateX(-50%) rotate(-3deg);
+}
+
+.sticky small {
+  font-family: var(--mono);
+  font-size: 10px;
+  display: block;
+  color: var(--maroon);
+}
+
+.sticky b {
+  font-family: var(--display);
+  font-size: 24px;
+  line-height: 1.05;
+  display: block;
+}
+
+.sticky a {
+  font-family: var(--hand);
+  font-size: 20px;
+  font-weight: 700;
+}
+
+/* SECTIONS */
+
+.sec {
+  margin-top: clamp(44px, 6vw, 72px);
+  scroll-margin-top: 80px;
+}
+
+.sec > header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 20px;
+  margin-bottom: 22px;
+}
+
+.sec > header p {
+  margin: 0;
+  font-family: var(--hand);
+  font-size: 22px;
+  color: var(--ink-soft);
+}
+
+/* SCROLL REVEAL */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity .75s ease, transform .75s ease;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ABOUT */
+
+.about {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: clamp(20px, 4vw, 44px);
+}
+
+.about p { margin: 0 0 12px; max-width: 62ch; }
+
+.edu {
+  border-left: 3px solid var(--maroon);
+  padding: 2px 0 2px 16px;
+}
+
+.edu .k {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--ink-soft);
+}
+
+.edu h3 { margin: 2px 0; font-size: 18px; }
+
+.edu .gpa {
+  font-family: var(--display);
+  font-size: 40px;
+  color: var(--maroon);
+}
+
+.edu .gpa small {
+  font-family: var(--body);
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+
+.edu p.c {
+  font-size: 13.5px;
+  color: var(--ink-soft);
+  margin-top: 10px;
+}
+
+/* PROJECT CARDS */
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.card {
+  background: #fbfaf5;
+  border: 1.5px solid var(--ink);
+  position: relative;
+  padding: 38px 20px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  background-image: linear-gradient(transparent 31px, var(--maroon) 31px 33px, transparent 33px);
+  box-shadow: 4px 5px 0 rgba(34,32,29,.16);
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity .55s ease, transform .55s ease, box-shadow .2s ease;
+}
+
+.card:hover {
+  transform: translate(-2px,-3px) rotate(-.4deg);
+  box-shadow: 7px 9px 0 rgba(34,32,29,.18);
+}
+
+.sec.is-visible .card {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.sec.is-visible .card:hover {
+  transform: translate(-2px,-3px) rotate(-.4deg);
+  transition-delay: 0s;
+}
+
+.sec.is-visible .card:nth-child(2) { transition-delay: .07s; }
+.sec.is-visible .card:nth-child(3) { transition-delay: .14s; }
+.sec.is-visible .card:nth-child(4) { transition-delay: .21s; }
+.sec.is-visible .card:nth-child(5) { transition-delay: .28s; }
+.sec.is-visible .card:nth-child(6) { transition-delay: .35s; }
+
+.sec > header:hover .section-doodle {
+  animation-duration: 3.2s;
+}
+
+.card .tag {
+  position: absolute;
+  top: 8px;
+  left: 20px;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  color: var(--ink-soft);
+  text-transform: uppercase;
+  right: 54px;
+  max-width: calc(100% - 84px);
+}
+
+.project-doodle {
+  position: absolute;
+  top: 5px;
+  right: 14px;
+  width: 30px;
+  height: 30px;
+  opacity: .76;
+}
+
+.card:hover .project-doodle {
+  opacity: 1;
+  animation-duration: 3.2s;
+}
+
+.card h3 {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 26px;
+}
+
+.card p { margin: 0; font-size: 15px; }
+
+.metric {
+  font-family: var(--hand);
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--maroon);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chips li {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  padding: 2px 9px;
+  border: 1px solid var(--rule);
+  background: var(--paper);
+  border-radius: 99px;
+}
+
+.links {
+  margin-top: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  padding-top: 4px;
+}
+
+.links a, .linkrow a {
+  font-weight: 700;
+  font-size: 14px;
+  text-decoration: none;
+  border-bottom: 2px solid var(--maroon);
+}
+
+.links a:hover, .linkrow a:hover { background: var(--chalk); }
+
+/* OPEN SOURCE */
+
+.stamps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 26px;
+}
+
+.stamp {
+  border: 2.5px solid var(--maroon);
+  color: var(--maroon);
+  padding: 12px 14px;
+  text-align: center;
+  opacity: 0;
+  transform: rotate(-1deg) translateY(10px) scale(.95);
+  transition: opacity .45s ease, transform .55s ease;
+}
+
+.sec.is-visible .stamp {
+  opacity: 1;
+  transform: rotate(-1deg) translateY(0) scale(1);
+}
+
+.sec.is-visible .stamp:nth-child(2) { transition-delay: .08s; }
+.sec.is-visible .stamp:nth-child(3) { transition-delay: .16s; }
+
+.stamp .n {
+  font-family: var(--display);
+  font-size: clamp(28px, 4vw, 40px);
+}
+
+.stamp .l {
+  font-family: var(--mono);
+  font-size: 11px;
+  text-transform: uppercase;
+}
+
+.pr { display: grid; gap: 14px; }
+
+.pr article {
+  display: grid;
+  gap: 3px;
+  padding-left: 16px;
+  border-left: 3px solid var(--chalk);
+  opacity: 0;
+  transform: translateX(-14px);
+  transition: opacity .5s ease, transform .55s ease;
+}
+
+.sec.is-visible .pr article {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.sec.is-visible .pr article:nth-child(2) { transition-delay: .08s; }
+.sec.is-visible .pr article:nth-child(3) { transition-delay: .16s; }
+
+.pr h3 { margin: 0; font-size: 17px; }
+.pr p { margin: 0; font-size: 15px; }
+
+.linkrow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin-top: 4px;
+}
+
+/* TWO COLUMN CONTENT */
+
+.two {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(22px, 4vw, 48px);
+}
+
+.entry {
+  padding: 14px 0;
+  border-bottom: 1px dashed var(--rule);
+  display: grid;
+  gap: 2px;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity .45s ease, transform .5s ease;
+}
+
+.sec.is-visible .entry {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.sec.is-visible .entry:nth-of-type(2) { transition-delay: .07s; }
+.sec.is-visible .entry:nth-of-type(3) { transition-delay: .14s; }
+.sec.is-visible .entry:nth-of-type(4) { transition-delay: .21s; }
+
+.entry .when {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--maroon);
+  text-transform: uppercase;
+}
+
+.entry h3 { margin: 0; font-size: 17px; }
+.entry p { margin: 0; font-size: 15px; color: var(--ink-soft); }
+
+/* SKILLS */
+
+.skills {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 40px;
+}
+
+.skills h3 {
+  margin: 0 0 6px;
+  font-family: var(--hand);
+  font-size: 24px;
+  color: var(--maroon);
+}
+
+.skills > div {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity .45s ease, transform .5s ease;
+}
+
+.sec.is-visible .skills > div {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.sec.is-visible .skills > div:nth-child(2) { transition-delay: .07s; }
+.sec.is-visible .skills > div:nth-child(3) { transition-delay: .14s; }
+.sec.is-visible .skills > div:nth-child(4) { transition-delay: .21s; }
+.sec.is-visible .skills > div:nth-child(5) { transition-delay: .28s; }
+.sec.is-visible .skills > div:nth-child(6) { transition-delay: .35s; }
+
+.chips .strong {
+  background: var(--chalk);
+  font-weight: 500;
+}
+
+.certs {
+  margin-top: 28px;
+  font-size: 14.5px;
+  color: var(--ink-soft);
+}
+
+/* CONTACT */
+
+.contact {
+  margin-top: clamp(44px, 6vw, 72px);
+  border-top: 3px double var(--rule);
+  padding-top: 28px;
+  display: grid;
+  grid-template-columns: minmax(0,1fr) auto;
+  gap: 20px 30px;
+  align-items: end;
+}
+
+.contact h2 {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(30px, 5vw, 52px);
+  line-height: 1.02;
+  margin: 0 0 10px;
+}
+
+.contact p { margin: 0; max-width: 52ch; }
+
+.mail {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin-top: 16px;
+}
+
+.mail code {
+  font-family: var(--mono);
+  font-size: 15px;
+  background: var(--paper-2);
+  padding: 6px 12px;
+}
+
+button.copy {
+  font: inherit;
+  font-family: var(--mono);
+  font-size: 12px;
+  padding: 7px 12px;
+  border: 2px solid var(--ink);
+  background: var(--paper);
+  cursor: pointer;
+}
+
+button.copy:hover { background: var(--chalk); }
+
+.social {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.social a {
+  font-family: var(--display);
+  font-size: 22px;
+  text-decoration: none;
+}
+
+.social .contact-doodle {
+  width: 36px;
+  height: 36px;
+  margin-bottom: 2px;
+}
+
+.foot {
+  margin: 34px 0 0;
+  text-align: right;
+  font-family: var(--display);
+  font-size: 17px;
+  color: var(--ink-soft);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 820px) {
+  .hero,
+  .about,
+  .two,
+  .skills,
+  .cards,
+  .contact {
+    grid-template-columns: 1fr;
+  }
+
+  .chart { max-width: 340px; }
+  .stamps { grid-template-columns: 1fr; max-width: 320px; }
+  .scribble.a { width: 130px; right: -12px; }
+  .scribble.b { display: none; }
+}
+
+@media (max-width: 520px) {
+  .boxes { grid-template-columns: 1fr; }
+  .boxes > div + div {
+    border-left: 0;
+    border-top: 2px solid var(--ink);
+  }
+
+  .sticky {
+    position: relative;
+    right: auto;
+    bottom: auto;
+    margin: 22px auto 0;
+    width: 220px;
+  }
+
+  .foot { text-align: left; }
+  .mask-title { font-size: 9vw; }
+  .section-doodle { width: 27px; height: 27px; }
+  .project-doodle { width: 26px; height: 26px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+
+  .intro-mask,
+  .mask-title {
+    animation: none !important;
+  }
+
+  .intro-mask { display: none; }
+
+  .mat {
+    animation: none;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    pointer-events: auto;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .card { transition: none; }
+  .sec .card {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .sec .stamp,
+  .sec .pr article,
+  .sec .entry,
+  .sec .skills > div {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .sec .stamp { transform: rotate(-1deg); }
+  .doodle--wander { animation: none !important; transform: none !important; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<!-- INTRO ANIMATION -->
+<div class="intro-mask" aria-hidden="true">
+  <h1 class="mask-title">CHANDRIKA</h1>
+</div>
+
+<div class="mat">
+
+<svg class="scribble a" viewBox="0 0 200 160" aria-hidden="true">
+<path d="M10 120 L70 20 L96 86 L140 8 L150 100 L196 52" fill="none" stroke="var(--chalk)" stroke-width="7" stroke-linecap="round"/>
+</svg>
+
+<svg class="scribble b" viewBox="0 0 120 120" aria-hidden="true">
+<path d="M60 60 c8-14 28-8 26 10 c-2 22-38 22-42-4 c-4-30 40-44 58-16" fill="none" stroke="var(--chalk)" stroke-width="5"/>
+</svg>
+
+<main class="sheet">
+
+<svg class="doodle-library" aria-hidden="true" focusable="false">
+  <symbol id="doodle-terminal" viewBox="0 0 40 40">
+    <path d="M5.5 9 Q5 6.5 8 6.5h24q3 0 2.5 2.5v21q.5 3-2.5 3H8q-3 0-2.5-3Z"/>
+    <path d="m11 15 4 3.5-4 3.5m9 0h7"/><circle cx="29.5" cy="10" r=".7"/>
+  </symbol>
+  <symbol id="doodle-journey" viewBox="0 0 40 40">
+    <path d="M8 32c1-7 10-5 10-12 0-5-7-5-7-10 0-3 3-5 7-4m2 27c1-5 8-5 8-11 0-4-4-5-4-8 0-3 3-5 7-5"/>
+    <circle cx="8" cy="32" r="2"/><path class="doodle-accent" d="m26 7 3-3 3 3-3 3z"/>
+  </symbol>
+  <symbol id="doodle-network" viewBox="0 0 40 40">
+    <path d="m10 11 9 7 10-8M19 18l-3 11m3-11 11 11"/>
+    <circle cx="10" cy="10" r="3"/><circle cx="30" cy="9" r="3"/><circle cx="19" cy="18" r="3.5"/>
+    <circle cx="15" cy="30" r="3"/><circle cx="31" cy="30" r="3"/>
+  </symbol>
+  <symbol id="doodle-branch" viewBox="0 0 40 40">
+    <path d="m13 11-6 5 6 5m14-10 6 5-6 5M20 8v9c0 3-5 3-5 6v9m5-14c0 4 7 3 7 7v7"/>
+    <circle cx="20" cy="7" r="2.5"/><circle cx="15" cy="33" r="2.5"/><circle cx="27" cy="33" r="2.5"/>
+  </symbol>
+  <symbol id="doodle-medal" viewBox="0 0 40 40">
+    <path d="m13 6 6 2 6-2 2 6 5 4-3 6 1 6-7 1-4 5-5-4-7-1 1-7-3-5 5-4z"/>
+    <path class="doodle-accent" d="m19 13 1.8 4 4.3.4-3.2 2.8.9 4.2-3.8-2.2-3.8 2.2.9-4.2-3.2-2.8 4.3-.4z"/>
+  </symbol>
+  <symbol id="doodle-toolbox" viewBox="0 0 40 40">
+    <path d="M7 15q0-2 2-2h22q2 0 2 2v17q0 2-2 2H9q-2 0-2-2zM14 13V9q0-2 2-2h8q2 0 2 2v4m-19 8q13 5 26 0m-15 0v4h4v-4"/>
+    <path class="doodle-accent" d="m30 4 1.2 3.1L34 8l-2.8 1-1.2 3-1-3-3-1 3-1z"/>
+  </symbol>
+  <symbol id="doodle-envelope" viewBox="0 0 40 40">
+    <path d="M5 11q0-2 2-2h26q2 0 2 2v19q0 2-2 2H7q-2 0-2-2zM6 12l14 11 14-11m-28 17 10-9m16 9-10-9"/>
+    <path class="doodle-accent" d="m27 5 7 1-3 6m3-6-8 5"/>
+  </symbol>
+  <symbol id="doodle-code" viewBox="0 0 40 40">
+    <path d="m13 11-7 8 7 8m14-16 7 8-7 8m-4-22-6 28"/>
+    <path class="doodle-accent" d="M8 32q6 3 11 0m7-25q3-2 6 0"/>
+  </symbol>
+  <symbol id="doodle-ai" viewBox="0 0 40 40">
+    <path d="m9 11 9 7 10-7M18 18l-3 12m3-12 12 12"/>
+    <circle cx="8" cy="10" r="3"/><circle cx="29" cy="10" r="3"/><circle cx="18" cy="18" r="4"/>
+    <circle cx="14" cy="31" r="3"/><circle cx="31" cy="31" r="3"/>
+    <path class="doodle-accent" d="m32 4 1 2 2 1-2 1-1 2-1-2-2-1 2-1z"/>
+  </symbol>
+  <symbol id="doodle-lens" viewBox="0 0 40 40">
+    <path d="M4 18q8-12 17-9 8 1 15 10-8 11-17 9Q10 27 4 18Z"/>
+    <circle cx="20" cy="18.5" r="5"/><circle cx="20" cy="18.5" r="1.5"/>
+    <path class="doodle-accent" d="m28 25 4 4 3-1 2 5-5 2-2-4 2-2"/>
+  </symbol>
+  <symbol id="doodle-shield" viewBox="0 0 40 40">
+    <path d="M20 4q6 5 13 5v10q-1 11-13 17Q8 30 7 19V9q7 0 13-5Z"/>
+    <path d="M20 12v9m0 5v.5"/><path class="doodle-accent" d="m11 17 3 2 2-2m8 5 3 2 3-3"/>
+  </symbol>
+  <symbol id="doodle-plant" viewBox="0 0 40 40">
+    <path d="M20 34V16m0 10q-1-9-10-10 0 9 10 10Zm0-6q2-11 12-12 0 10-12 12Zm-9 14h19"/>
+    <path class="doodle-accent" d="M9 6q5 1 5 6-5 0-5-6Zm20 4q4-1 5 3-4 2-5-3Z"/>
+    <path d="M8 34q3-4 6 0m11 0q3-4 6 0"/>
+  </symbol>
+  <symbol id="doodle-document" viewBox="0 0 40 40">
+    <path d="M9 5h14l8 8v17q0 3-3 3H10q-2 0-2-3V8q0-3 1-3Zm14 0v8h8M13 19h11m-11 5h8"/>
+    <circle cx="27" cy="27" r="5"/><path d="m31 31 4 4"/>
+    <path class="doodle-accent" d="m11 12 2 2 4-5"/>
+  </symbol>
+</svg>
+
+<nav class="nav" aria-label="Sections">
+<a href="#about">About</a>
+<a href="#projects">Projects</a>
+<a href="#opensource">Open source</a>
+<a href="#wins">Wins</a>
+<a href="#skills">Skills</a>
+<a href="#contact">Contact</a>
+</nav>
+
+<!-- HERO -->
+
+<section class="hero" id="top">
+
+<div class="intro">
+<h1 class="title">
+<small>get to know</small>
+<span>CHANDRIKA!</span>
+<span class="sub">builds full-stack and AI things that actually ship</span>
+</h1>
+
+<p class="tagline">
+Third-year Computer Science student who likes turning messy problems into working products: a GitHub health score, a recruiter simulator, a privacy-policy risk checker, a fire detector that stops crying wolf.
+</p>
+
+<p class="meta">
+<span class="star">★</span>
+B.Tech CSE, S R K R Engineering College
+<span class="star">★</span>
+Bhimavaram, Andhra Pradesh
+<span class="star">★</span>
+Class of 2028
+<svg class="doodle doodle--wander hero-doodle" style="--doodle-time: 7s" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><use href="#doodle-terminal"/></svg>
+</p>
+</div>
+
+<figure class="chart" style="margin-top:0">
+<img class="portrait" src="images/chandrika-portrait.jpeg" alt="Chandrika Pala outdoors">
+
+<figcaption class="placard">
+<small>cse · srkr · 2028</small>
+<b>CHANDRIKA</b>
+</figcaption>
+</figure>
+
+<div>
+<div class="col">
+<h2>Currently into</h2>
+<ul class="hand-list">
+<li><b>Full-stack:</b> Java 21 + Spring Boot, Next.js 15, TypeScript</li>
+<li><b>AI products:</b> GPT-4o prompt pipelines, Gemini, YOLOv8</li>
+<li><b>Open source:</b> 20 PRs across 15+ organisations</li>
+<li><b>Problem solving:</b> 66 LeetCode problems, in Java</li>
+<li><b>Hackathons:</b> three national and online builds since Sept 2025</li>
+</ul>
+</div>
+
+<div class="col">
+<h2>Fun facts</h2>
+<ul class="hand-list">
+<li>Top 500 of 45,000+ contributors at GSSoC 2025</li>
+<li>Advanced to Round 2 of the AlgoUniversity fellowship out of 250,000+ applicants</li>
+<li>Peer tutor for juniors in DSA, Java and Python</li>
+</ul>
+</div>
+</div>
+
+<div class="heroBottom">
+<div class="boxes">
+<div>
+<h3>Favourite stack</h3>
+<ul>
+<li>Java + Spring Boot</li>
+<li>TypeScript + Next.js</li>
+<li>PostgreSQL</li>
+</ul>
+</div>
+<div>
+<h3>Dislikes</h3>
+<ul>
+<li>token refresh race conditions</li>
+<li>false-positive alerts</li>
+</ul>
+</div>
+</div>
+
+<aside class="sticky">
+<small>now looking</small>
+<b>Internships 2026–27</b>
+<a href="#contact">say hello →</a>
+</aside>
+</div>
+
+</section>
+
+<!-- ABOUT -->
+
+<section class="sec reveal" id="about">
+<header>
+<h2>About</h2>
+<p><svg class="doodle doodle--wander section-doodle" style="--doodle-time: 8.5s" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><use href="#doodle-journey"/></svg>the short version</p>
+</header>
+
+<div class="about">
+<div>
+<p>I study Computer Science and spend most of my free time building things end to end: schema, API, interface, deployment. I like projects where the hard part is a real engineering problem, such as getting clean text out of JavaScript-rendered privacy pages or keeping an OAuth refresh flow from racing itself.</p>
+
+<p>I am looking for internships in software engineering, AI/ML and frontend or full-stack development, and I learn fastest in teams that review code honestly.</p>
+</div>
+
+<div class="edu">
+<div class="k">Education · 2024–2028</div>
+<h3>B.Tech, Computer Science & Engineering</h3>
+<div>S R K R Engineering College</div>
+<div class="gpa">8.9<small> / 10 CGPA</small></div>
+<p class="c">Data Structures & Algorithms, Operating Systems, DBMS, Software Engineering, Computer Architecture, Cloud Computing, OOP.</p>
+</div>
+</div>
+</section>
+
+<!-- PROJECTS -->
+
+<section class="sec reveal" id="projects">
+<header>
+<h2>Projects</h2>
+<p><svg class="doodle doodle--wander section-doodle" style="--doodle-time: 7.4s" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><use href="#doodle-network"/></svg>things I built and shipped</p>
+</header>
+
+<div class="cards">
+
+<article class="card">
+<span class="tag">full-stack · GitHub analytics</span>
+<svg class="doodle doodle--wander project-doodle" style="--doodle-time: 6.4s" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><use href="#doodle-code"/></svg>
+<h3>OpenSource-IQ</h3>
+<div class="metric">One score for your open-source health</div>
+<p>Scores a developer's profile from PR quality, tech stack diversity and contribution frequency. Five modules: Dashboard, Analytics, Repository Explorer, Portfolio Review and Leaderboard. Secure JWT + OAuth2 GitHub login, with token refresh races resolved.</p>
+<ul class="chips">
+<li>React 19</li><li>Vite</li><li>Zustand</li><li>Spring Boot 3.2</li><li>Java 21</li><li>PostgreSQL</li><li>Docker Compose</li>
+</ul>
+<div class="links">
+<a href="https://github.com/Chandrika987/OpenSource-IQ" target="_blank" rel="noopener">GitHub</a>
+</div>
+</article>
+
+<article class="card">
+<span class="tag">AI career platform · deployed</span>
+<svg class="doodle doodle--wander project-doodle" style="--doodle-time: 7.1s" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><use href="#doodle-ai"/></svg>
+<h3>CareerLens AI</h3>
+<div class="metric">6 modules, one GPT-4o pipeline</div>
+<p>Resume intelligence, GitHub intelligence, job-match gap analysis, career dashboard, recruiter simulation and AI chat. Prompt pipelines parse and score resumes and return actionable recommendations. Type-safe end to end and live on Vercel.</p>
+<ul class="chips">
+<li>Next.js 15</li><li>TypeScript</li><li>Azure OpenAI GPT-4o</li><li>Prisma</li><li>Neon Postgres</li>
+</ul>
+<div class="links">
+<a href="https://career-lens-ai-zeta.vercel.app/" target="_blank" rel="noopener">Live demo</a>
+<a href="https://github.com/Chandrika987/CareerLens-AI" target="_blank" rel="noopener">GitHub</a>
+</div>
+</article>
+
+<article class="card">
+<span class="tag">browser extension · Prajwalan hackathon</span>
+<svg class="doodle doodle--wander project-doodle" style="--doodle-time: 8s" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><use href="#doodle-lens"/></svg>
+<h3>ConsentLens</h3>
+<div class="metric">Risk score before you click "I agree"</div>
+<p>Extension sends a page's HTML to a FastAPI backend that strips the noise and passes clean policy text to Gemini for risk classification across data sharing, third-party tracking and user rights. My role: backend developer.</p>
+<ul class="chips">
+<li>Next.js</li><li>FastAPI</li><li>Gemini AI</li><li>Supabase</li><li>Extension API</li>
+</ul>
+</article>
+
+<article class="card">
+<span class="tag">computer vision · public safety</span>
+<svg class="doodle doodle--wander project-doodle" style="--doodle-time: 6.8s" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><use href="#doodle-shield"/></svg>
+<h3>CivicSafe</h3>
+<div class="metric">Fewer false alarms in smoky scenes</div>
+<p>Real-time crowd and fire detection on live video. Tuned YOLOv8 confidence thresholds and added frame buffering to cut false positives, plus an audio alert when crowd density crosses a configurable limit. I built the detection logic in a team of two.</p>
+<ul class="chips">
+<li>YOLOv8</li><li>OpenCV</li><li>Python</li><li>Audio alerts</li>
+</ul>
+<div class="links">
+<a href="https://github.com/Chandrika987/CivicSafe" target="_blank" rel="noopener">GitHub</a>
+</div>
+</article>
+
+<article class="card">
+<span class="tag">ML · State-level Science Mela</span>
+<svg class="doodle doodle--wander project-doodle" style="--doodle-time: 8.8s" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><use href="#doodle-plant"/></svg>
+<h3>Smart Irrigation System</h3>
+<div class="metric">96% accuracy on 2,000 field records</div>
+<p>Random Forest model on soil moisture, temperature and humidity, wrapped in a Streamlit app where farmers enter field conditions and get an instant irrigation recommendation.</p>
+<ul class="chips">
+<li>Python</li><li>Scikit-Learn</li><li>Pandas</li><li>NumPy</li><li>Streamlit</li>
+</ul>
+<div class="links">
+<a href="https://smartirrigation-9mx8a6k5fopgzyk55hkpef.streamlit.app/" target="_blank" rel="noopener">Live demo</a>
+<a href="https://github.com/Chandrika987/Smart_Irrigation" target="_blank" rel="noopener">GitHub</a>
+</div>
+</article>
+
+<article class="card">
+<span class="tag">NLP · classification</span>
+<svg class="doodle doodle--wander project-doodle" style="--doodle-time: 7.7s" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><use href="#doodle-document"/></svg>
+<h3>Fake News Detector</h3>
+<div class="metric">98% accuracy on a Kaggle dataset</div>
+<p>From raw news text to a binary label with a confidence score. Heavy preprocessing and stop-word filtering handle noisy text, and cross-validation guards against overfitting on imbalanced data.</p>
+<ul class="chips">
+<li>Python</li><li>TF-IDF</li><li>Logistic Regression</li><li>Streamlit</li>
+</ul>
+<div class="links">
+<a href="https://github.com/Chandrika987/Fake-News-Detector" target="_blank" rel="noopener">GitHub</a>
+</div>
+</article>
+
+</div>
+</section>
+
+<!-- OPEN SOURCE -->
+
+<section class="sec reveal" id="opensource">
+<header>
+<h2>Open source</h2>
+<p><svg class="doodle doodle--wander section-doodle" style="--doodle-time: 9.3s" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><use href="#doodle-branch"/></svg>19 of 20 PRs merged</p>
+</header>
+
+<div class="stamps">
+<div class="stamp"><div class="n">#499</div><div class="l">of 45,000+ · GSSoC 2025</div></div>
+<div class="stamp"><div class="n">#63</div><div class="l">of 965 · NSoC 2026</div></div>
+<div class="stamp"><div class="n">95%</div><div class="l">PR merge rate</div></div>
+</div>
+
+<div class="pr">
+<article>
+<h3>PRAVAH · workflow automation platform</h3>
+<p>Built the complete forgot-password and reset-password flow: secure token generation, email delivery with Nodemailer, expiry validation, frontend and backend.</p>
+<div class="linkrow"><a href="https://github.com/Priyanshisharma22/flowconnect/pull/180" target="_blank" rel="noopener">PR #180, merged</a></div>
+</article>
+
+<article>
+<h3>UltimateHealth · React Native app on Google Play</h3>
+<p>Reworked the login screen layout and visual hierarchy. The reviewer called the contribution "outstanding" and added the quality:clean label.</p>
+<div class="linkrow"><a href="https://github.com/SB2318/UltimateHealth/pull/758" target="_blank" rel="noopener">PR #758, merged</a></div>
+</article>
+
+<article>
+<h3>Across 15+ repositories</h3>
+<p>Features and fixes in smart-campus-utility-hub, InternHack, DevPath, iloveAgents, devtrack, Cybershield URL, linkid and SkillsSphere-AI, spanning backend, UI and NLP.</p>
+</article>
+</div>
+</section>
+
+<!-- WINS -->
+
+<section class="sec reveal" id="wins">
+<header>
+<h2>Wins & hackathons</h2>
+<p><svg class="doodle doodle--wander section-doodle" style="--doodle-time: 7.8s" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><use href="#doodle-medal"/></svg>2025 – 2026</p>
+</header>
+
+<div class="two">
+<div>
+<div class="entry">
+<span class="when">2026 · AlgoUniversity</span>
+<h3>Technology Fellowship, Round 2 qualifier</h3>
+<p>Advanced from a national screening of 250,000+ applicants.</p>
+</div>
+
+<div class="entry">
+<span class="when">2026 · HexArt.in</span>
+<h3>Best Performer, LLM-from-scratch challenge</h3>
+<p>One of 5,000+ participants, featured on their LinkedIn page.</p>
+</div>
+
+<div class="entry">
+<span class="when">2026 · SkillsSphere-AI</span>
+<h3>Best Contributor</h3>
+<p>Among 35 active contributors; PR #104 merged.</p>
+</div>
+
+<div class="entry">
+<span class="when">2026 · Science Mela</span>
+<h3>State-level competition</h3>
+<p>Led a 6-member team presenting the Smart Irrigation solution.</p>
+</div>
+</div>
+
+<div>
+<div class="entry">
+<span class="when">May 2026 · Microsoft Build with AI</span>
+<h3>InsightForge-AI</h3>
+<p>Solo build of an AI insight generation platform in an online challenge.</p>
+</div>
+
+<div class="entry">
+<span class="when">Feb 2026 · Prajwalan, national</span>
+<h3>ConsentLens</h3>
+<p>Offline national hackathon; built the FastAPI and Gemini backend for real-time policy risk analysis.</p>
+</div>
+
+<div class="entry">
+<span class="when">Sep 2025 · Smart India Hackathon</span>
+<h3>EcoLearn</h3>
+<p>Gamified environmental learning platform, built with a 6-member team.</p>
+</div>
+
+<div class="entry">
+<span class="when">Ongoing · Coding</span>
+<h3>LeetCode and GitHub</h3>
+<p>66 problems solved, 37-day max streak. 223 contributions in the last year across 51+ repositories.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SKILLS -->
+
+<section class="sec reveal" id="skills">
+<header>
+<h2>Toolbox</h2>
+<p><svg class="doodle doodle--wander section-doodle" style="--doodle-time: 8.2s" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><use href="#doodle-toolbox"/></svg>strongest first</p>
+</header>
+
+<div class="skills">
+<div>
+<h3>Languages</h3>
+<ul class="chips">
+<li class="strong">Java</li><li class="strong">TypeScript</li><li>Python</li><li>JavaScript</li><li>SQL</li><li>HTML</li><li>CSS</li>
+</ul>
+</div>
+
+<div>
+<h3>Frontend</h3>
+<ul class="chips">
+<li>React 19</li><li>Next.js 15</li><li>Tailwind CSS</li><li>Vite</li><li>Zustand</li>
+</ul>
+</div>
+
+<div>
+<h3>Backend</h3>
+<ul class="chips">
+<li>Spring Boot 3.2</li><li>FastAPI</li><li>Node.js</li><li>Express.js</li><li>REST APIs</li>
+</ul>
+</div>
+
+<div>
+<h3>AI / ML</h3>
+<ul class="chips">
+<li>Azure OpenAI GPT-4o</li><li>Gemini AI</li><li>YOLOv8</li><li>OpenCV</li><li>Scikit-Learn</li><li>Pandas</li><li>NumPy</li>
+</ul>
+</div>
+
+<div>
+<h3>Data</h3>
+<ul class="chips">
+<li>PostgreSQL</li><li>MySQL</li><li>Supabase</li><li>Prisma ORM</li>
+</ul>
+</div>
+
+<div>
+<h3>Cloud & tools</h3>
+<ul class="chips">
+<li>AWS</li><li>Azure</li><li>Google Cloud</li><li>Docker</li><li>Git</li><li>GitHub Actions</li><li>Postman</li><li>JWT & OAuth2</li>
+</ul>
+</div>
+</div>
+
+<p class="certs">
+<b>Certifications:</b>
+IBM AI Fundamentals · Amazon Future Engineer Python & AI Basics · Edunet (AICTE) Data Science & AI Intern · Google Cloud Generative AI Studio · NPTEL Java · Cisco Python · EduSkills Google Cloud Foundation (in progress)
+</p>
+</section>
+
+<!-- CONTACT -->
+
+<section class="contact reveal" id="contact">
+<div>
+<h2>Let's build something.</h2>
+<p>I am open to internships in software engineering, AI/ML and full-stack development. The fastest way to reach me is email.</p>
+
+<div class="mail">
+<code id="mailText">chandrikapala04@gmail.com</code>
+<button class="copy" id="copyBtn" type="button">Copy</button>
+</div>
+</div>
+
+<nav class="social" aria-label="Profiles">
+<svg class="doodle doodle--wander contact-doodle" style="--doodle-time: 7.5s" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><use href="#doodle-envelope"/></svg>
+<a href="https://github.com/Chandrika987" target="_blank" rel="noopener">GitHub ↗</a>
+<a href="https://www.linkedin.com/in/chandrikapala/" target="_blank" rel="noopener">LinkedIn ↗</a>
+<a href="https://leetcode.com/u/Chandrika987/" target="_blank" rel="noopener">LeetCode ↗</a>
+</nav>
+</section>
+
+<p class="foot">Thanks for stopping by — Chandrika Pala, 2026</p>
+
+</main>
+</div>
+
+<script>
+// EMAIL COPY BUTTON
+const copyBtn = document.getElementById("copyBtn");
+const mailText = document.getElementById("mailText");
+
+copyBtn.addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText(mailText.textContent);
+    copyBtn.textContent = "Copied!";
+    setTimeout(() => copyBtn.textContent = "Copy", 1800);
+  } catch {
+    copyBtn.textContent = "Copy manually";
+  }
+});
+
+// SCROLL PROGRESS BAR
+const progress = document.getElementById("scrollProgress");
+
+function updateProgress() {
+  const scrollable =
+    document.documentElement.scrollHeight - window.innerHeight;
+
+  const percentage = scrollable > 0
+    ? (window.scrollY / scrollable) * 100
+    : 0;
+
+  progress.style.width = percentage + "%";
+}
+
+window.addEventListener("scroll", updateProgress, { passive: true });
+window.addEventListener("resize", updateProgress);
+updateProgress();
+
+// SCROLL REVEAL ANIMATION
+const revealElements = document.querySelectorAll(".reveal");
+
+if ("IntersectionObserver" in window) {
+  const revealObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("is-visible");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  revealElements.forEach(element => revealObserver.observe(element));
+} else {
+  revealElements.forEach(element => element.classList.add("is-visible"));
+}
+
+// ACTIVE NAVIGATION HIGHLIGHT
+const sections = document.querySelectorAll(
+  "#about, #projects, #opensource, #wins, #skills, #contact"
+);
+
+const navLinks = document.querySelectorAll(".nav a");
+
+const sectionObserver = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      navLinks.forEach(link => {
+        const active =
+          link.getAttribute("href") === "#" + entry.target.id;
+
+        if (active) {
+          link.setAttribute("aria-current", "location");
+        } else {
+          link.removeAttribute("aria-current");
+        }
+      });
+    }
+  });
+}, { rootMargin: "-25% 0px -60% 0px" });
+
+sections.forEach(section => sectionObserver.observe(section));
+
+// GIVE EACH SCRAPBOOK DOODLE ITS OWN GENTLE DRIFT PHASE
+const movingDoodles = document.querySelectorAll(".doodle--wander");
+const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+if (!prefersReducedMotion) {
+  movingDoodles.forEach(doodle => {
+    const duration = parseFloat(getComputedStyle(doodle).getPropertyValue("--doodle-time")) || 8;
+    const travel = doodle.classList.contains("project-doodle") ? 4 : 6;
+    const randomOffset = () => (Math.random() * 2 - 1) * travel;
+    const x = randomOffset();
+    const y = randomOffset();
+    const px = value => `${value.toFixed(1)}px`;
+
+    doodle.style.setProperty("--doodle-delay", `${(-Math.random() * duration).toFixed(2)}s`);
+    doodle.style.setProperty("--doodle-x", px(x));
+    doodle.style.setProperty("--doodle-y", px(y));
+    doodle.style.setProperty("--doodle-return-x", px(-x * .65));
+    doodle.style.setProperty("--doodle-return-y", px(-y * .75));
+    doodle.style.setProperty("--doodle-drift-x", px(-x * .35));
+    doodle.style.setProperty("--doodle-drift-y", px(y * .3));
+  });
+}
+</script>
+
+</body>
+</html>
