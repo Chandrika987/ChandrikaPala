@@ -1506,6 +1506,49 @@ body {
 @media (min-width: 521px) {
   .boxes > div:last-child { padding-right: min(250px, 42%); }
 }
+/* ==================================
+   RESPONSIVE COMPATIBILITY FIXES (additive, nothing else changed)
+   Paste this block at the end of the main style block.
+================================== */
+
+/* stop iOS from inflating text in landscape */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+/* let grid children shrink instead of pushing the page wider than the screen */
+.hero > *, .intro, .cards > *, .about > *, .contact > *, .two > *, .capabilities > * { min-width: 0; }
+.intro { grid-template-columns: minmax(0, 1fr); }
+
+/* sticky note: reserve room beside it on wide screens, sit below the boxes otherwise,
+   so it never covers the "Open to" list */
+@media (min-width: 1000px) {
+  .boxes > div:last-child { padding-right: 240px; }
+}
+@media (max-width: 999px) {
+  .boxes > div:last-child { padding-right: 18px; }
+  .sticky {
+    position: relative;
+    right: auto;
+    bottom: auto;
+    margin: 26px auto 0;
+    width: 220px;
+  }
+}
+
+/* very small phones (320px class): name and panels fit the screen */
+@media (max-width: 380px) {
+  .title span { font-size: clamp(30px, 10.5vw, 44px); }
+  .title span.sub { font-size: clamp(16px, 5.4vw, 20px); }
+  .hero, .sec, .contact { padding-left: 18px; padding-right: 18px; }
+}
+
+/* touch screens: larger tap targets, same look */
+@media (pointer: coarse) {
+  .nav a { padding: 8px 2px; }
+  .links a, .linkrow a { display: inline-block; padding: 8px 0; }
+  .cta a { min-height: 44px; display: inline-flex; align-items: center; }
+  .gl-tab { min-height: 40px; }
+  .social a { padding: 4px 0; }
+}
 </style>
 </head>
 
