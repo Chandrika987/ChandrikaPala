@@ -1128,6 +1128,38 @@ button.copy:hover { background: var(--chalk); }
   opacity: 0;
   transition: opacity 1.4s ease;
 }
+.click-ripple {
+  position: fixed;
+  z-index: 10002;
+  width: 22px;
+  height: 22px;
+  border: 1px solid rgba(242, 201, 76, .72);
+  border-radius: 50%;
+  box-shadow: 0 0 10px rgba(242, 201, 76, .12);
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(.15);
+  animation: clickPop .98s cubic-bezier(.12, .72, .2, 1) forwards;
+}
+.click-ripple::after {
+  content: "";
+  position: absolute;
+  inset: -5px;
+  border: 1px solid rgba(255, 255, 255, .42);
+  border-radius: inherit;
+  animation: clickEcho .86s cubic-bezier(.12, .72, .2, 1) .12s forwards;
+}
+@keyframes clickPop {
+  0% { opacity: .55; transform: translate(-50%, -50%) scale(.15); }
+  48% { opacity: .38; }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(7.2); }
+}
+@keyframes clickEcho {
+  0% { opacity: .34; transform: scale(.15); }
+  48% { opacity: .2; }
+  100% { opacity: 0; transform: scale(6.4); }
+}
+.click-ripple--reduced, .click-ripple--reduced::after { animation: clickFade .2s ease-out forwards; }
+@keyframes clickFade { to { opacity: 0; } }
 
 .ix-running .mat { will-change: transform; }
 
@@ -2067,6 +2099,8 @@ html.lenis { scroll-behavior: auto !important; }
   -webkit-backface-visibility: hidden;
   box-shadow: inset 0 0 0 5px var(--paper), inset 0 0 0 6px var(--rule);
 }
+.cube-face[aria-hidden="true"] { pointer-events: none; }
+.cube-face[aria-hidden="false"] { pointer-events: auto; }
 .cube-face[data-f="0"] { transform: translateZ(calc(var(--cs) / 2)); }
 .cube-face[data-f="1"] { transform: rotateY(90deg) translateZ(calc(var(--cs) / 2)); }
 .cube-face[data-f="2"] { transform: rotateY(180deg) translateZ(calc(var(--cs) / 2)); }
@@ -2102,7 +2136,8 @@ html.lenis { scroll-behavior: auto !important; }
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 7px 12px;
+  min-height: 40px;
+  padding: 8px 14px;
   border: 1.5px solid var(--maroon);
   border-radius: 2px;
   background: transparent;
@@ -2111,6 +2146,9 @@ html.lenis { scroll-behavior: auto !important; }
   letter-spacing: .08em;
   text-transform: uppercase;
   cursor: pointer;
+  touch-action: manipulation;
+  position: relative;
+  z-index: 1;
   transition: background-color .2s ease, color .2s ease, transform .2s ease;
 }
 .pview:hover, .pview:focus-visible { background: var(--maroon); color: var(--paper); transform: translateX(2px); }
@@ -4098,6 +4136,21 @@ if (!prefersReducedMotion) {
       { opacity: 1, y: 0, rotationX: 0, duration: 1.3, ease: "power3.out", clearProps: "transform,opacity",
         scrollTrigger: { trigger: stage, start: "top 85%", once: true } });
   }
+})();
+</script>
+
+<script>
+(function () {
+  var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  window.addEventListener("pointerdown", function (event) {
+    if (event.button !== 0 && event.pointerType !== "touch") return;
+    var ripple = document.createElement("span");
+    ripple.className = "click-ripple" + (reduced ? " click-ripple--reduced" : "");
+    ripple.style.left = event.clientX + "px";
+    ripple.style.top = event.clientY + "px";
+    document.body.appendChild(ripple);
+    ripple.addEventListener("animationend", function () { ripple.remove(); }, { once: true });
+  }, { passive: true });
 })();
 </script>
 
