@@ -3925,6 +3925,17 @@ if (!prefersReducedMotion) {
     cube.appendChild(f);
     return f;
   });
+  wrap.addEventListener("click", function (e) {
+    if (!window.matchMedia || !window.matchMedia("(max-width: 700px)").matches) return;
+    if (e.target.closest && e.target.closest(".pview")) return;
+    var i = facing();
+    if (i < 4) return;
+    var button = faces[i].querySelector(".pview");
+    var rect = button.getBoundingClientRect();
+    if (e.clientX >= rect.left && e.clientX <= rect.right && e.clientY >= rect.top && e.clientY <= rect.bottom) {
+      openModal(i, button);
+    }
+  });
   float.appendChild(cube);
   wrap.appendChild(float);
   wrap.appendChild(el("div", "cube-shadow"));
