@@ -3215,6 +3215,8 @@ if (!prefersReducedMotion) {
     }
 
     function frame() {
+      /* the 3D tunnel replaces this canvas; stop its hidden per-frame work */
+      if (document.documentElement.classList.contains("gl3d-active")) { stop(); return; }
       frameNo++;
       ctx.clearRect(0, 0, w, h);
       var link = Math.min(135, Math.max(90, w / 8));
