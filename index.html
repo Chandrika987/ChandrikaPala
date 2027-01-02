@@ -1905,12 +1905,12 @@ html.theme-anim *, html.theme-anim *::before, html.theme-anim *::after {
   inset: 0;
   width: 100%;
   height: 100%;
-  z-index: 0;
+  z-index: -1;
   pointer-events: none;
   opacity: 0;
   transition: opacity 1.2s ease;
 }
-.world3d.on { opacity: 1; }
+.world3d.on { opacity: .8; }
 @media (prefers-reduced-motion: reduce) { .world3d { display: none; } }
 
 /* tilted panels may briefly extend past the screen edge; never let that create sideways scroll */
@@ -1931,7 +1931,8 @@ html, body { overflow-x: clip; }
   opacity: 0;
   transition: opacity 1.6s ease;
 }
-.gl3d-canvas.on { opacity: .6; }
+.gl3d-canvas.on { opacity: .2; }
+@media (max-width: 700px) { .gl3d-canvas.on { opacity: .14; } }
 html.gl3d-active .net-all { display: none; }
 @media (prefers-reduced-motion: reduce) { .gl3d-canvas { display: none; } html.gl3d-active .net-all { display: none; } }
 
@@ -2278,6 +2279,38 @@ html.lenis { scroll-behavior: auto !important; }
 @media (prefers-reduced-motion: reduce) {
   .pmd-panel { transition: none; transform: none; }
   .pmd .pmd-step { opacity: 1; transform: none; animation: none !important; }
+}
+
+/* ==================================
+   HERO 3D: tilting portrait
+================================== */
+.hero-3d {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  margin: 0 auto;
+  perspective: 1100px;
+  perspective-origin: 50% 40%;
+}
+.hero-3d .tilt { position: relative; transform-style: preserve-3d; will-change: transform; }
+.hero-3d .chart { max-width: none; margin: 0; box-shadow: calc(var(--px, 0) * -14px) 18px 30px rgba(0, 0, 0, .26); }
+.hero-3d .chart .portrait { transform: translate(calc(var(--px, 0) * -9px), calc(var(--py, 0) * -7px)) scale(1.08); }
+.hero-3d .placard { transform: translate(calc(-50% + var(--px, 0) * 12px), calc(var(--py, 0) * 9px)) rotate(-1.5deg); }
+.hero-3d .glare {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at var(--gx, 50%) var(--gy, 25%), rgba(255, 255, 255, .5), transparent 55%);
+  mix-blend-mode: soft-light;
+  opacity: var(--go, .35);
+}
+@media (max-width: 700px) {
+  .hero-3d { max-width: 340px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-3d .tilt { transform: none !important; }
+  .hero-3d .chart .portrait, .hero-3d .placard { transform: none; }
+  .hero-3d .placard { transform: translateX(-50%) rotate(-1.5deg); }
 }
 </style>
 <noscript><style>#projects .cards{display:grid!important}</style></noscript>
@@ -3535,7 +3568,7 @@ if (!prefersReducedMotion) {
   document.documentElement.classList.add("gl3d-active");
 
   var mobile = window.innerWidth < 700;
-  var STEP = 34;
+  var STEP = 42;
   var sections = [
     ["top", "Intro"], ["projects", "Projects"], ["skills", "Capabilities"], ["opensource", "Open source"],
     ["about", "About"], ["achievements", "Achievements"], ["contact", "Contact"]
@@ -3566,10 +3599,10 @@ if (!prefersReducedMotion) {
     });
   }
   var lineMat = lineMaterial(U.uLine, U.uLineOp);
-  var edgeMat = lineMaterial(U.uEdge, { value: .9 });
+  var edgeMat = lineMaterial(U.uEdge, { value: .5 });
   var pointMat = new THREE.ShaderMaterial({
     transparent: true, depthWrite: false,
-    uniforms: { uC: U.uDot, uS: U.uScale, uSize: { value: mobile ? .5 : .42 } },
+    uniforms: { uC: U.uDot, uS: U.uScale, uSize: { value: mobile ? .32 : .28 } },
     vertexShader: "uniform float uS; uniform float uSize; varying float vD; void main(){ vec4 mv = modelViewMatrix*vec4(position,1.0); vD = -mv.z; gl_PointSize = clamp(uSize*uS/max(vD,.1), 1.5, 12.0); gl_Position = projectionMatrix*mv; }",
     fragmentShader: "uniform vec3 uC; varying float vD; " + fade + " void main(){ float d = length(gl_PointCoord-.5); if(d>.5) discard; float a = smoothstep(.5,.2,d); gl_FragColor = vec4(uC, a*.95*fadeD(vD)); }"
   });
@@ -3578,7 +3611,7 @@ if (!prefersReducedMotion) {
   function rnd() { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }
 
   /* nodes sit in a hollow corridor: nothing drifts through the centre where the content is */
-  var COUNT = mobile ? 90 : 220, len = STEP * (N - 1) + 70, hole = mobile ? 4 : 10;
+  var COUNT = mobile ? 64 : 150, len = STEP * (N - 1) + 70, hole = mobile ? 4 : 10;
   var pos = [];
   while (pos.length < COUNT) {
     var x = (rnd() - .5) * 52, y = (rnd() - .5) * 32;
@@ -3610,7 +3643,7 @@ if (!prefersReducedMotion) {
   for (var k = 0; k < N; k++) {
     var side = k % 2 ? 1 : -1;
     var holder = new THREE.Group();
-    holder.position.set(side * (mobile ? 7 : 15), (k % 3 - 1) * 2.2, -k * STEP - 8);
+    holder.position.set(side * (mobile ? 8 : 18), (k % 3 - 1) * 2.2, -k * STEP - 8);
     var g = shapes[k]();
     var outer = new THREE.LineSegments(new THREE.EdgesGeometry(g, k === 4 || k === 6 ? 1 : 15), edgeMat);
     var inner = new THREE.LineSegments(new THREE.EdgesGeometry(g, k === 4 || k === 6 ? 1 : 15), lineMat);
@@ -3623,7 +3656,7 @@ if (!prefersReducedMotion) {
   function applyTheme() {
     var dark = document.documentElement.dataset.theme === "dark";
     U.uLine.value.set(dark ? 0xe78b98 : 0xb0606f);
-    U.uLineOp.value = dark ? .42 : .5;
+    U.uLineOp.value = dark ? .26 : .3;
     U.uDot.value.set(0xf2c94c);
     U.uEdge.value.set(dark ? 0xf2c94c : 0xd9a81c);
   }
@@ -3710,17 +3743,17 @@ if (!prefersReducedMotion) {
     mx += (tx - mx) * Math.min(1, dt * 3); my += (ty - my) * Math.min(1, dt * 3);
     vel *= .9; warp += (vel - warp) * Math.min(1, dt * 6);
 
-    camera.position.set(Math.sin(f * 1.1) * 2 + mx * 2.5, -my * 1.6 + Math.cos(f * .9) * 1, -f * STEP + 14 + intro * 40);
-    camera.rotation.set(-my * .06, -mx * .1, Math.sin(f * Math.PI) * .1);
-    camera.fov = 60 + Math.min(14, warp * .4);
+    camera.position.set(Math.sin(f * 1.1) * 1.2 + mx * 1.2, -my * .8 + Math.cos(f * .9) * .6, -f * STEP + 14 + intro * 40);
+    camera.rotation.set(-my * .03, -mx * .05, Math.sin(f * Math.PI) * .04);
+    camera.fov = 60 + Math.min(4, warp * .12);
     camera.updateProjectionMatrix();
 
     for (var i = 0; i < objs.length; i++) {
       var near = Math.max(0, 1 - Math.abs(f - i));
       var o = objs[i].userData;
-      o.outer.rotation.set(t * .22 + i, t * .3 + f * .8, 0);
-      o.inner.rotation.set(-t * .3, -t * .4 - f * .8, i);
-      var sc = 1 + near * .4;
+      o.outer.rotation.set(t * .06 + i, t * .08 + f * .3, 0);
+      o.inner.rotation.set(-t * .08, -t * .1 - f * .3, i);
+      var sc = .7 + near * .08;
       objs[i].scale.set(sc, sc, sc);
     }
     markActive(f);
@@ -4164,6 +4197,146 @@ if (!prefersReducedMotion) {
     document.body.appendChild(ripple);
     ripple.addEventListener("animationend", function () { ripple.remove(); }, { once: true });
   }, { passive: true });
+})();
+</script>
+
+<script>
+(function () {
+  var chart = document.querySelector(".hero > .chart");
+  if (!chart) return;
+  if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  /* wrap the portrait: stage (perspective) > tilt (3D) > portrait */
+  var stage = document.createElement("div"); stage.className = "hero-3d";
+  var tilt = document.createElement("div"); tilt.className = "tilt";
+  chart.parentNode.insertBefore(stage, chart);
+  stage.appendChild(tilt);
+  tilt.appendChild(chart);
+  var glare = document.createElement("div"); glare.className = "glare";
+  chart.insertBefore(glare, chart.querySelector(".placard"));
+
+  /* pointer -> tilt target; a gentle sway when nobody is touching it */
+  var tx = 0, ty = 0, cx = 0, cy = 0, lastMove = -1e9, vis = true;
+  window.addEventListener("pointermove", function (e) {
+    var r = stage.getBoundingClientRect();
+    if (r.bottom < -80 || r.top > window.innerHeight + 80) return;
+    var nx = (e.clientX - (r.left + r.width / 2)) / Math.max(320, window.innerWidth * .45);
+    var ny = (e.clientY - (r.top + r.height / 2)) / Math.max(320, window.innerHeight * .45);
+    tx = Math.max(-1, Math.min(1, nx)); ty = Math.max(-1, Math.min(1, ny));
+    lastMove = performance.now();
+  }, { passive: true });
+  if ("IntersectionObserver" in window) new IntersectionObserver(function (en) { vis = en[0].isIntersecting; }).observe(stage);
+
+  var prev = performance.now();
+  function loop(now) {
+    requestAnimationFrame(loop);
+    var dt = Math.min(.05, (now - prev) / 1000); prev = now;
+    if (!vis || document.hidden) return;
+    var t = now / 1000;
+    var idle = now - lastMove > 2200;
+    var gx = idle ? Math.sin(t * .55) * .55 : tx, gy = idle ? Math.cos(t * .42) * .35 : ty;
+    cx += (gx - cx) * Math.min(1, dt * 4); cy += (gy - cy) * Math.min(1, dt * 4);
+    tilt.style.transform = "rotateX(" + (-cy * 8).toFixed(2) + "deg) rotateY(" + (cx * 11).toFixed(2) + "deg)";
+    stage.style.setProperty("--px", cx.toFixed(3)); stage.style.setProperty("--py", cy.toFixed(3));
+    chart.style.setProperty("--gx", (50 + cx * 38).toFixed(1) + "%");
+    chart.style.setProperty("--gy", (30 + cy * 34).toFixed(1) + "%");
+    chart.style.setProperty("--go", (.3 + Math.abs(cx) * .3).toFixed(2));
+  }
+  requestAnimationFrame(loop);
+})();
+</script>
+
+<script>
+(function () {
+  /* faint neural network on the green background only, drawn behind every panel so it never covers content */
+  var cv = document.getElementById("world3d");
+  if (!cv) return;
+  if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var ctx = cv.getContext("2d");
+  if (!ctx) return;
+  var w = 0, h = 0, dpr = 1, nodes = [], pulses = [], L = 150, vis = true;
+
+  function size() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    w = window.innerWidth; h = window.innerHeight;
+    cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var small = w < 700;
+    L = small ? 115 : 160;
+    var count = Math.max(18, Math.min(small ? 34 : 72, Math.round(w * h / (small ? 20000 : 24000))));
+    while (nodes.length < count) nodes.push(spawn());
+    nodes.length = count;
+  }
+  function spawn() {
+    var a = Math.random() * Math.PI * 2, v = 5 + Math.random() * 9;
+    return { x: Math.random() * w, y: Math.random() * h, vx: Math.cos(a) * v, vy: Math.sin(a) * v, r: 1.3 + Math.random() * 1.4, ph: Math.random() * 6.28 };
+  }
+  size();
+  window.addEventListener("resize", size);
+  if ("IntersectionObserver" in window) { /* canvas is fixed and always in view */ }
+  document.addEventListener("visibilitychange", function () { vis = !document.hidden; });
+
+  var mx = -999, my = -999;
+  window.addEventListener("pointermove", function (e) { mx = e.clientX; my = e.clientY; }, { passive: true });
+  window.addEventListener("pointerleave", function () { mx = my = -999; });
+
+  var prev = performance.now(), nextPulse = 0;
+  function dark() { return document.documentElement.dataset.theme === "dark"; }
+  function frame(now) {
+    requestAnimationFrame(frame);
+    var dt = Math.min(.05, (now - prev) / 1000); prev = now;
+    if (!vis) return;
+    ctx.clearRect(0, 0, w, h);
+    var i, j, a, b, d, al;
+    for (i = 0; i < nodes.length; i++) {
+      a = nodes[i];
+      a.x += a.vx * dt; a.y += a.vy * dt;
+      if (a.x < -20) a.x = w + 20; else if (a.x > w + 20) a.x = -20;
+      if (a.y < -20) a.y = h + 20; else if (a.y > h + 20) a.y = -20;
+    }
+    var line = dark() ? "200,225,210" : "225,240,230";
+    ctx.lineWidth = 1;
+    var links = [];
+    for (i = 0; i < nodes.length; i++) {
+      a = nodes[i];
+      for (j = i + 1; j < nodes.length; j++) {
+        b = nodes[j];
+        var dx = a.x - b.x, dy = a.y - b.y;
+        d = Math.sqrt(dx * dx + dy * dy);
+        if (d < L) {
+          al = (1 - d / L) * .22;
+          ctx.strokeStyle = "rgba(" + line + "," + al.toFixed(3) + ")";
+          ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+          links.push([a, b]);
+        }
+      }
+    }
+    for (i = 0; i < nodes.length; i++) {
+      a = nodes[i];
+      var tw = .5 + .5 * Math.sin(now / 1400 + a.ph);
+      var near = 0;
+      if (mx > -900) { var ddx = a.x - mx, ddy = a.y - my; var dd = Math.sqrt(ddx * ddx + ddy * ddy); if (dd < 140) near = 1 - dd / 140; }
+      al = .22 + tw * .18 + near * .3;
+      ctx.fillStyle = "rgba(242,201,76," + al.toFixed(3) + ")";
+      ctx.beginPath(); ctx.arc(a.x, a.y, a.r + near * 1.2, 0, 6.2832); ctx.fill();
+    }
+    /* a soft signal now and then travels along a link */
+    if (now > nextPulse && links.length) {
+      var lk = links[(Math.random() * links.length) | 0];
+      pulses.push({ a: lk[0], b: lk[1], t: 0 });
+      nextPulse = now + 900 + Math.random() * 1400;
+    }
+    for (i = pulses.length - 1; i >= 0; i--) {
+      var p = pulses[i]; p.t += dt / 1.3;
+      if (p.t >= 1) { pulses.splice(i, 1); continue; }
+      var px = p.a.x + (p.b.x - p.a.x) * p.t, py = p.a.y + (p.b.y - p.a.y) * p.t;
+      var pa = Math.sin(p.t * Math.PI) * .55;
+      ctx.fillStyle = "rgba(242,201,76," + pa.toFixed(3) + ")";
+      ctx.beginPath(); ctx.arc(px, py, 2.4, 0, 6.2832); ctx.fill();
+    }
+  }
+  requestAnimationFrame(frame);
+  (window.__afterOpening || function (fn) { fn(); })(function () { cv.classList.add("on"); });
 })();
 </script>
 
